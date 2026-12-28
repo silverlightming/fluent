@@ -1,0 +1,19 @@
+# 仅跟踪交接文件。求解目录和原始资料不进入此仓库。
+*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/CURRENT
+!/handoff.py
+!/test_handoff.py
+!/tasks/
+!/tasks/F[0-9][0-9][0-9]*.md
+!/status/
+!/status/F[0-9][0-9][0-9]*.json
+!/results/
+!/results/F[0-9][0-9][0-9]*/
+!/results/F[0-9][0-9][0-9]*/summary.md
+!/results/F[0-9][0-9][0-9]*/metrics.csv
+!/results/F[0-9][0-9][0-9]*/manifest.json
+!/reviews/
+!/reviews/F[0-9][0-9][0-9]*.md
