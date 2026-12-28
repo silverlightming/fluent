@@ -1,4 +1,5 @@
 {
   "task": "F001",
-  "state": "pending"
+  "state": "submitted",
+  "manifest": "results/F001/manifest.json"
 }
