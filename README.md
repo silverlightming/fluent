@@ -1,6 +1,6 @@
 # Fluent 电铣削协作
 
-[当前任务号](CURRENT) · [首轮任务 F001](tasks/F001.md) · [首次交接状态](status/F001.json) · [80 ms 图表摘录](reviews/F000.md)
+[工作站入口](START.md) · [当前任务号](CURRENT) · [首轮任务 F001](tasks/F001.md) · [首次交接状态](status/F001.json) · [80 ms 图表摘录](reviews/F000.md)
 
 这座仓库用于下发任务和回传小型复核结果。Fluent 工程与原始求解文件保留在工作站。仓库公开，推送前检查所有拟上传内容。
 

@@ -18,3 +18,8 @@
 !/reviews/
 !/reviews/F[0-9][0-9][0-9]*.md
 !/.gitattributes
+!/START.md
+!/tools/
+!/tools/recheck_f002.py
+!/tools/fluent_space_audit.py
+!/tools/check_refs.py
