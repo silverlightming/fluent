@@ -4,6 +4,8 @@
 
 这座仓库用于下发任务和回传小型复核结果。Fluent 工程与原始求解文件保留在工作站。仓库公开，推送前检查所有拟上传内容。
 
+[F002 既有数据的分段复核任务 F004](tasks/F004.md) · [F003 复核结论](reviews/F003.md)
+
 [F003 交接快照（2026-12-29）](status/F003-workstation.json) · [复核摘要](results/F003/summary.md) · [配对数据](results/F003/metrics.csv) · 任务状态以 [CURRENT](CURRENT) 和对应编号的状态文件为准。
 
 ## 两句话完成日常交接
