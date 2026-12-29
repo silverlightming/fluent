@@ -1,0 +1,15 @@
+{
+  "task": "F005",
+  "base_commit": "3b2c60545424e89fca62b2db243b36fd6d8ba12f",
+  "submitted_utc": "2026-12-29T10:38:02.957200+00:00",
+  "files": {
+    "summary.md": {
+      "bytes": 14011,
+      "sha256": "74432a1871b32f595d20b63b63009d6617246b14afbf839cb83d64344eec01fa"
+    },
+    "metrics.csv": {
+      "bytes": 193006,
+      "sha256": "c45eca2e1b6a1f45abdf3135ddc7675f185d5bcea0fa442796dbb6350f5e8432"
+    }
+  }
+}
