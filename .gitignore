@@ -24,3 +24,7 @@
 !/tools/fluent_space_audit.py
 !/tools/check_refs.py
 !/tools/recheck_f003.py
+!/tools/recheck_f004.py
+!/tools/f005.py
+!/tools/f005_grid.csv
+!/tools/build_f005_grid.py
