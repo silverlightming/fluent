@@ -1,5 +1,7 @@
 {
   "task": "F007",
-  "state": "submitted",
-  "manifest": "results/F007/manifest.json"
+  "state": "reviewed",
+  "manifest": "results/F007/manifest.json",
+  "submission_commit": "ddaf33dd3ef143889653758b800a134bba7474f0",
+  "review": "reviews/F007.md"
 }
