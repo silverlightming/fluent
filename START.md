@@ -1,18 +1,18 @@
-# F008｜粒径、重力方向与颗粒到达铜套端的过程
+# F009｜先查壁面，再做 50 与 75 µm 配对
 
-1. 依 [AGENTS](AGENTS.md) 核对独立交接仓库与远端 main，保留未提交改动，干净时快进同步。确认 [CURRENT](CURRENT)、[F008 状态](status/F008.json)、[任务单](tasks/F008.md) 一致，当前 pending 且没有交付冲突或同号在运行才接单。
-2. 本轮只读已有存档，做离线后处理。禁止启动、续算或控制 Fluent，禁止调用许可、重放 DPM、改工况或清理磁盘。工作文件写到仓库外和原工程外的新目录。
-3. 读 [F007 复核](reviews/F007.md) 和 [独立粒径试算](reviews/F007-size.md)。在仓库根目录检查，Windows 可用 py -3 替换 python。
+1. 按 [协作约定](AGENTS.md) 使用独立交接仓库。核实远端、分支和工作区，干净时快进同步。确认 [CURRENT](CURRENT) 为 F009、[状态](status/F009.json) 为 pending，无同号交付或在运行的实例。阅读 [任务单](tasks/F009.md) 和 [F008 复核](reviews/F008.md)。
+2. 在仓库根目录执行下列离线检查。Windows 可用 py -3 替换 python。自测只检查归档和算法，不能代替壁面核查。
 
 ```sh
 python -B handoff.py status
 python -B handoff.py verify F001
-python -B handoff.py verify F004
+python -B handoff.py verify F002
 python -B handoff.py verify F006
-python -B handoff.py verify F007
-python -B tools/f008.py --sensitivity
-python -B tools/test_f008.py -v
+python -B handoff.py verify F008
+python -B tools/f009.py
+python -B tools/test_f009.py -v
 ```
 
-4. 这些命令只复核旧表与独立算例。继续查本机 P48/F001 反弹及交换方向记录，拆解同水场换向效果，再按 F002/F006 存档筛查新粒径的几何可行性。能做的部分分别完成，不以旧表或自测冒充新结果。
-5. 按[回传要求](tasks/F008.md#回传)提交脱敏汇总，报告提交号与缺项。无新增可核验配对数值则保留 pending。
+3. 先做任务单第一阶段。核查旧档时不打开 Fluent、不占许可。明确区分 F002 的几何疑点和 F001 的换向对照。保留原始工程，只向独立新目录写入。
+4. 依用户本次实际指令执行。仅在用户明确授权本轮条件式新求解、且第一阶段通过后，才允许在副本上使用 Fluent 和许可做第二阶段。两水场串行，各自同场比较 50、75 µm。不得新增其他工况、删除存档或干预其他作业。未通过时按实交回离线结果，不为了凑齐八格绕过检查。
+5. 按[回传要求](tasks/F009.md#回传)一次交回。报告实际进度、提交号及缺项。仓库任务单只传递方案，不能自行启动工作站或扩大用户授权。

@@ -4,13 +4,13 @@
 
 这座仓库用于下发任务和回传小型复核结果。Fluent 工程与原始求解文件保留在工作站。仓库公开，推送前检查所有拟上传内容。
 
-[当前任务 F008 · 粒径、重力方向与到端输运](tasks/F008.md) · [独立粒径试算](reviews/F007-size.md) · [F007 复核](reviews/F007.md) · [F007 原始汇总](results/F007/summary.md) · [F006 复核](reviews/F006.md) · [F001 重浮力换向](reviews/F001.md)
+[当前任务 F009 · 壁面核查与 50、75 µm 配对](tasks/F009.md) · [F008 复核](reviews/F008.md) · [F008 原始汇总](results/F008/summary.md) · [独立粒径试算](reviews/F007-size.md) · [F007 复核](reviews/F007.md) · [F007 原始汇总](results/F007/summary.md) · [F006 复核](reviews/F006.md) · [F001 重浮力换向](reviews/F001.md)
 
 [F003 交接快照（2026-12-29）](status/F003-workstation.json) · [复核摘要](results/F003/summary.md) · [配对数据](results/F003/metrics.csv) · 任务状态以 [CURRENT](CURRENT) 和对应编号的状态文件为准。
 
 ## 两句话完成日常交接
 
-1. 对工作站上的 Codex 说 **同步并执行当前任务**。它在独立的交接仓库里执行 `git pull --ff-only`，读取 `CURRENT`、对应的任务单和状态。按 [AGENTS.md](AGENTS.md) 办理。仓库本身不会启动工作站。
+1. 对工作站上的 Codex 说 **同步并执行当前任务**。它在独立的交接仓库里执行 `git pull --ff-only`，读取 `CURRENT`、对应的任务单和状态。按 [AGENTS.md](AGENTS.md) 办理。仓库本身不会启动工作站。新求解的范围与许可须在用户指令中明确。
 2. 工作站报告已推送后，对负责复核的会话说 **Codex 跑完了**。该会话读取 GitHub 上 `main` 的最新提交，从同一提交读取 `CURRENT` 和 `status/<编号>.json`。只有状态为 `submitted` 且文件清单完整时才开始分析。未提交时说明缺项，避免把上轮结果当成本轮结果。
 
 ## 首次接入
