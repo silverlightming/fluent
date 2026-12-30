@@ -4,7 +4,7 @@
 
 这座仓库用于下发任务和回传小型复核结果。Fluent 工程与原始求解文件保留在工作站。仓库公开，推送前检查所有拟上传内容。
 
-[当前任务 F006 · 球头对置区颗粒迁移与局部场强](tasks/F006.md) · [F005 复核](reviews/F005.md) · [F005 原始汇总](results/F005/summary.md) · [F004 复核](reviews/F004.md) · [F003 复核](reviews/F003.md)
+[当前任务 F007 · 加工带换液、局部积气与低速区](tasks/F007.md) · [F006 复核与换液试算](reviews/F006.md) · [F006 原始汇总](results/F006/summary.md) · [F005 复核](reviews/F005.md) · [F004 复核](reviews/F004.md)
 
 [F003 交接快照（2026-12-29）](status/F003-workstation.json) · [复核摘要](results/F003/summary.md) · [配对数据](results/F003/metrics.csv) · 任务状态以 [CURRENT](CURRENT) 和对应编号的状态文件为准。
 

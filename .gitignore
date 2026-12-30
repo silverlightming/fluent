@@ -29,3 +29,5 @@
 !/tools/f005_grid.csv
 !/tools/build_f005_grid.py
 !/tools/f006.py
+!/tools/f007.py
+!/tools/test_f007.py
