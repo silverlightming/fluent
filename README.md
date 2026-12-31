@@ -4,7 +4,7 @@
 
 这座仓库用于下发任务和回传小型复核结果。Fluent 工程与原始求解文件保留在工作站。仓库公开，推送前检查所有拟上传内容。
 
-[当前任务 F009 · 壁面核查与 50、75 µm 配对](tasks/F009.md) · [F008 复核](reviews/F008.md) · [F008 原始汇总](results/F008/summary.md) · [独立粒径试算](reviews/F007-size.md) · [F007 复核](reviews/F007.md) · [F007 原始汇总](results/F007/summary.md) · [F006 复核](reviews/F006.md) · [F001 重浮力换向](reviews/F001.md)
+[当前任务 F010 · 连续产屑与停屑清腔](tasks/F010.md) · [F009 复核](reviews/F009.md) · [F009 原始汇总](results/F009/summary.md) · [F008 复核](reviews/F008.md) · [F008 原始汇总](results/F008/summary.md) · [独立粒径试算](reviews/F007-size.md) · [F007 复核](reviews/F007.md) · [F007 原始汇总](results/F007/summary.md) · [F006 复核](reviews/F006.md) · [F001 重浮力换向](reviews/F001.md)
 
 [F003 交接快照（2026-12-29）](status/F003-workstation.json) · [复核摘要](results/F003/summary.md) · [配对数据](results/F003/metrics.csv) · 任务状态以 [CURRENT](CURRENT) 和对应编号的状态文件为准。
 
@@ -51,7 +51,7 @@ python handoff.py verify F001
 ```
 
 - `summary.md` 包含任务编号、数据来源简称、实际终点、两组覆盖范围、检查结果、局限和下一步。仅保留允许公开的内容。
-- `metrics.csv` 首行必须为下述字段，英文逗号分隔。用不带百分号的数值写百分数，差值按卧式右侧减立式计算。差值用同列的数值尺度，百分数的差值单位为百分点。
+- `metrics.csv` 首行必须为下述字段，英文逗号分隔。用不带百分号的数值写百分数，正常姿态差按任务单指定的卧式刀位减立式计算，刀位写入 model 并在摘要中定义。换向等特殊对照按对应任务单定义两列，均取 horizontal 减 vertical。差值用同列的数值尺度，百分数的差值单位为百分点。
 
 ```csv
 metric,model,weight_pct,cohort,age_ms,unit,vertical,horizontal,delta_h_minus_v,quality

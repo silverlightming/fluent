@@ -35,3 +35,7 @@
 !/tools/test_f008.py
 !/tools/f009.py
 !/tools/test_f009.py
+!/tools/f010.py
+!/tools/test_f010.py
+!/tools/f010_archive.py
+!/tools/test_f010_archive.py
