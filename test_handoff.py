@@ -50,6 +50,56 @@ class Transfer(unittest.TestCase):
         with self.assertRaises(ValueError):
             h.checked(self.folder, "F001")
 
+    def test_f011_return_scope(self):
+        root = self.base
+        (root/"tasks").mkdir()
+        (root/"status").mkdir()
+        (root/"CURRENT").write_text("F012")
+        (root/"tasks/F012.md").write_text("F012 test")
+        shutil.copyfile(h.ROOT/"tasks/F011.md", root/"tasks/F011.md")
+        for task in ("F010", "F011", "F012"):
+            h.dump(root/f"status/{task}.json", {"task":task, "state":"pending"})
+        h.require_pending(root, "F011")
+        h.require_pending(root, "F012")
+        with self.assertRaises(ValueError):
+            h.require_pending(root, "F010")
+        (root/"tasks/F011.md").write_text("changed")
+        with self.assertRaises(ValueError):
+            h.require_pending(root, "F011")
+        h.require_pending(root, "F012")
+
+    def test_parallel_returns(self):
+        local = self.base / "dedicated"
+        remote = self.base / "remote.git"
+        local.mkdir()
+        for name in (".gitignore", ".gitattributes", "tasks/F011.md"):
+            (local / name).parent.mkdir(exist_ok=True)
+            shutil.copyfile(h.ROOT / name, local / name)
+        (local / "tasks/F012.md").write_text("F012 test")
+        (local / "CURRENT").write_text("F012")
+        (local / "status").mkdir()
+        for code in ("F011", "F012"):
+            h.dump(local / f"status/{code}.json", {"task":code, "state":"pending"})
+        env = {"GIT_AUTHOR_NAME": "Test", "GIT_AUTHOR_EMAIL": "example@example.invalid",
+               "GIT_COMMITTER_NAME": "Test", "GIT_COMMITTER_EMAIL": "example@example.invalid"}
+        with patch.dict(os.environ, env), patch.object(h, "ROOT", local), patch.object(h, "REMOTE", remote.as_uri()):
+            h.git(local, "init", "-q", "-b", "main")
+            h.git(local, "add", "--", "CURRENT", "tasks", "status", ".gitignore", ".gitattributes")
+            h.git(local, "commit", "-qm", "Tasks")
+            h.git(self.base, "clone", "-q", "--bare", str(local), str(remote))
+            for code in ("F011", "F012"):
+                self.md.write_text(code + " synthetic, independent result")
+                with patch("sys.argv", ["handoff.py", "publish", code, str(self.folder), "--reviewed"]):
+                    h.main()
+                h.git(local, "pull", "--ff-only", "-q", str(remote), "main")
+                self.assertEqual(h.current(local), "F012")
+                h.verify(local, code)
+                if code == "F011":
+                    self.assertEqual(h.state(local, "F012"), "pending")
+                with self.assertRaises(ValueError):
+                    h.require_pending(local, code)
+            h.verify(local, "F011")
+
     def test_round_trip(self):
         local = self.base / "dedicated"
         remote = self.base / "remote.git"

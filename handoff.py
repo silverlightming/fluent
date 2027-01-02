@@ -43,6 +43,19 @@ def state(root, code):
     return obj["state"]
 
 
+def require_pending(root, code):
+    """Keep an already started F011 returnable only alongside F012."""
+    active = current(root)
+    if code != active:
+        require((active, code) == ("F012", "F011"), "Not a returnable task")
+        original = "b2089ce90a457dc05d50ade2eb558414e4579a122f3a82ed81a23d3706e50aea"
+        task = root / "tasks/F011.md"
+        require(not task.is_symlink() and hashlib.sha256(task.read_bytes()).hexdigest() == original,
+                "Original F011 task changed")
+    require(state(root, code) == "pending" and not (root / "results" / code).exists(),
+            "Already submitted or result directory exists")
+
+
 def number(s):
     require(re.fullmatch(r"[+-]?(?:[0-9]{1,15}(?:\.[0-9]{0,18})?|\.[0-9]{1,18})(?:[eE][+-]?[0-9]{1,2})?", s),
             "Expected a finite number")
@@ -121,13 +134,13 @@ def verify(root, code):
 
 
 def publish(code, data):
-    require(current(ROOT) == code and state(ROOT, code) == "pending", "Not the current pending task")
+    require_pending(ROOT, code)
     base = git(ROOT, "rev-parse", "HEAD")
     with tempfile.TemporaryDirectory(prefix="fluent-handoff-") as tmp:
         root = Path(tmp) / "exchange"
         git(tmp, "clone", "--quiet", "--depth=1", "--single-branch", "--branch", "main", REMOTE, str(root))
         require(git(root, "rev-parse", "HEAD") == base, "main changed. Sync and check the task again.")
-        require(current(root) == code and state(root, code) == "pending", "Already submitted or superseded")
+        require_pending(root, code)
         dest = root / "results" / code
         require(not (root / "results").is_symlink() and not (root / "status").is_symlink(), "Invalid result path")
         dest.mkdir(parents=True, exist_ok=False)
@@ -168,7 +181,8 @@ def main():
     elif args.action == "verify":
         print(json.dumps(verify(ROOT, args.task), indent=2))
     else:
-        require(args.task == code and state(ROOT, code) == "pending", "Not the current pending task")
+        code = args.task
+        require_pending(ROOT, code)
         data = checked(args.directory, code)
         if args.action == "check":
             print("Validated locally, no upload.", json.dumps(inventory(data), indent=2))
