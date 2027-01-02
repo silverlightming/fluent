@@ -4,7 +4,7 @@
 
 这座仓库用于下发任务和回传小型复核结果。Fluent 工程与原始求解文件保留在工作站。仓库公开，推送前检查所有拟上传内容。
 
-[当前任务 F010 · 连续产屑与停屑清腔](tasks/F010.md) · [F009 复核](reviews/F009.md) · [F009 原始汇总](results/F009/summary.md) · [F008 复核](reviews/F008.md) · [F008 原始汇总](results/F008/summary.md) · [独立粒径试算](reviews/F007-size.md) · [F007 复核](reviews/F007.md) · [F007 原始汇总](results/F007/summary.md) · [F006 复核](reviews/F006.md) · [F001 重浮力换向](reviews/F001.md)
+[当前任务 F011 · 七档细屑的连续积屑与停源冲洗](tasks/F011.md) · [F010 复核](reviews/F010.md) · [F010 原始汇总](results/F010/summary.md) · [F010 任务](tasks/F010.md) · [F009 复核](reviews/F009.md) · [F009 原始汇总](results/F009/summary.md) · [F008 复核](reviews/F008.md) · [F008 原始汇总](results/F008/summary.md) · [独立粒径试算](reviews/F007-size.md) · [F007 复核](reviews/F007.md) · [F007 原始汇总](results/F007/summary.md) · [F006 复核](reviews/F006.md) · [F001 重浮力换向](reviews/F001.md)
 
 [F003 交接快照（2026-12-29）](status/F003-workstation.json) · [复核摘要](results/F003/summary.md) · [配对数据](results/F003/metrics.csv) · 任务状态以 [CURRENT](CURRENT) 和对应编号的状态文件为准。
 
